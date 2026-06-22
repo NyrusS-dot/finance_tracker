@@ -1,0 +1,659 @@
+<style>
+:root {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+  --color-main: #171547;
+  --color-pop: #3600B3;
+  --color-bg: #0a0a1f;
+  --color-body: #4d4ca4;
+  --color-deep: #00002d;
+  --color-soft: #3badbf;
+  --color-gold: #e6b12a;
+  --color-mark: #e5e5e5;
+  --color-text-primary: #e5e5e5;
+  --color-text-secondary: #afc0ff;
+  --color-text-tertiary: #8a9bd1;
+  --color-background-primary: rgba(17, 17, 71, 0.84);
+  --color-background-secondary: rgba(10, 10, 31, 0.96);
+  --color-border-secondary: rgba(77, 76, 164, 0.35);
+  --color-border-tertiary: rgba(77, 76, 164, 0.22);
+  --border-radius-sm: 10px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --shadow-soft: 0 18px 60px rgba(0,0,0,0.24);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top left, rgba(77, 76, 164, 0.18) 0%, transparent 25%),
+              radial-gradient(circle at bottom right, rgba(59, 173, 191, 0.14) 0%, transparent 20%),
+              linear-gradient(180deg, #090913 0%, #04040b 45%, #0a0a1f 100%);
+  color: var(--color-text-primary);
+}
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.month-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-mark);
+  min-width: 140px;
+  text-align: center;
+}
+.icon-btn {
+  background: rgba(16, 16, 54, 0.86);
+  border: 1px solid rgba(77, 76, 164, 0.5);
+  border-radius: var(--border-radius-md);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-mark);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.icon-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(54, 0, 179, 0.15);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 1.75rem;
+}
+.metric {
+  background: rgba(16, 16, 56, 0.95);
+  border: 1px solid rgba(77, 76, 164, 0.32);
+  border-radius: var(--border-radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+}
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--color-soft);
+  margin-bottom: 6px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.metric-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--color-mark);
+}
+.green {
+  color: var(--color-gold);
+}
+.red {
+  color: #f47d7d;
+}
+.neutral {
+  color: var(--color-mark);
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(77, 76, 164, 0.25);
+  padding-bottom: 6px;
+}
+.tab {
+  font-size: 0.8rem;
+  padding: 8px 16px;
+  background: rgba(16, 16, 56, 0.75);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.tab.active {
+  color: var(--color-mark);
+  border-bottom-color: var(--color-gold);
+  background: rgba(54, 0, 179, 0.24);
+  font-weight: 600;
+}
+.tab:hover:not(.active) {
+  color: var(--color-mark);
+  background: rgba(54, 0, 179, 0.18);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-soft);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.add-btn {
+  font-size: 0.82rem;
+  background: rgba(54, 0, 179, 0.18);
+  border: 1px solid rgba(77, 76, 164, 0.5);
+  border-radius: var(--border-radius-md);
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--color-mark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+}
+.add-btn:hover {
+  background: rgba(54, 0, 179, 0.28);
+}
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 10, 31, 0.9);
+  border: 1px solid rgba(77, 76, 164, 0.25);
+  border-radius: var(--border-radius-md);
+  padding: 14px 16px;
+}
+.entry-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.entry-name {
+  font-size: 0.95rem;
+  color: var(--color-mark);
+}
+.entry-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+.entry-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.entry-amount {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  font-size: 16px;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+.del-btn:hover {
+  color: #ff8a8a;
+}
+.empty {
+  font-size: 0.9rem;
+  color: var(--color-text-tertiary);
+  padding: 14px 0;
+}
+.form-overlay {
+  position: relative;
+  background: rgba(10, 10, 31, 0.94);
+  border: 1px solid rgba(77, 76, 164, 0.35);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  margin-bottom: 1.5rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.form-row.single {
+  grid-template-columns: 1fr;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-label {
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+input,
+select {
+  font-size: 0.93rem;
+  padding: 10px 12px;
+  border: 1px solid rgba(77, 76, 164, 0.45);
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-mark);
+  width: 100%;
+}
+input:focus,
+select:focus {
+  outline: 1px solid rgba(59, 173, 191, 0.9);
+  outline-offset: 2px;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-pop), var(--color-soft));
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(54, 0, 179, 0.24);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--border-radius-md);
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  color: var(--color-mark);
+}
+.recurring-badge {
+  font-size: 0.72rem;
+  background: rgba(59, 173, 191, 0.16);
+  color: var(--color-soft);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(77, 76, 164, 0.2);
+}
+.history-month {
+  font-size: 0.94rem;
+  color: var(--color-mark);
+}
+.history-nums {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.bar-wrap {
+  margin-top: 6px;
+}
+.bar-label {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+.bar-bg {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  height: 8px;
+  width: 100%;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 8px;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+  background: var(--color-soft);
+}
+.page-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem 1rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-soft) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+</style>
+
+<h2 class="page-title">Registro financeiro — visão geral mensal de receitas, despesas e saldo</h2>
+
+<div class="container" id="root"></div>
+
+<script>
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CATS = ['Alimentação','Transporte','Saúde','Utilidades','Vestuário','Lazer','Educação','Outros'];
+
+if (!window.storage) {
+  window.storage = {
+    get: async (key) => ({ value: localStorage.getItem(key) }),
+    set: async (key, value) => localStorage.setItem(key, value)
+  };
+}
+
+function fmt(n) {
+  return 'R$\u00a0' + Math.abs(n).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function monthKey(y, m) { return y + '-' + String(m+1).padStart(2,'0'); }
+
+let state = {
+  year: new Date().getFullYear(),
+  month: new Date().getMonth(),
+  tab: 'overview',
+  showIncomeForm: false,
+  showExpenseForm: false,
+  data: {},
+  incomeForm: { desc:'', amount:'', date:'' },
+  expenseForm: { desc:'', amount:'', date:'', cat:'Food', recurring: false }
+};
+
+async function load() {
+  try {
+    const r = await window.storage.get('finance_data');
+    if (r && r.value) state.data = JSON.parse(r.value);
+  } catch(e) {}
+  render();
+}
+
+async function save() {
+  try { await window.storage.set('finance_data', JSON.stringify(state.data)); } catch(e){}
+}
+
+function getMonth(y, m) {
+  const k = monthKey(y, m);
+  if (!state.data[k]) state.data[k] = { income:[], expenses:[] };
+  return state.data[k];
+}
+
+function totalIn(y, m) { return getMonth(y,m).income.reduce((s,e)=>s+e.amount,0); }
+function totalOut(y, m) { return getMonth(y,m).expenses.reduce((s,e)=>s+e.amount,0); }
+
+function addIncome() {
+  const f = state.incomeForm;
+  if (!f.desc || !f.amount) return;
+  const d = getMonth(state.year, state.month);
+  d.income.push({ id: Date.now(), desc: f.desc, amount: parseFloat(f.amount), date: f.date });
+  state.incomeForm = { desc:'', amount:'', date:'' };
+  state.showIncomeForm = false;
+  save(); render();
+}
+
+function addExpense() {
+  const f = state.expenseForm;
+  if (!f.desc || !f.amount) return;
+  const d = getMonth(state.year, state.month);
+  d.expenses.push({ id: Date.now(), desc: f.desc, amount: parseFloat(f.amount), date: f.date, cat: f.cat, recurring: f.recurring });
+  state.expenseForm = { desc:'', amount:'', date:'', cat:'Food', recurring: false };
+  state.showExpenseForm = false;
+  save(); render();
+}
+
+function delIncome(id) {
+  const d = getMonth(state.year, state.month);
+  d.income = d.income.filter(e=>e.id!==id);
+  save(); render();
+}
+
+function delExpense(id) {
+  const d = getMonth(state.year, state.month);
+  d.expenses = d.expenses.filter(e=>e.id!==id);
+  save(); render();
+}
+
+function prevMonth() {
+  state.month--;
+  if (state.month < 0) { state.month = 11; state.year--; }
+  render();
+}
+
+function nextMonth() {
+  state.month++;
+  if (state.month > 11) { state.month = 0; state.year++; }
+  render();
+}
+
+function render() {
+  const y = state.year, m = state.month;
+  const d = getMonth(y, m);
+  const inTotal = totalIn(y, m);
+  const outTotal = totalOut(y, m);
+  const balance = inTotal - outTotal;
+  const recurringOut = d.expenses.filter(e=>e.recurring).reduce((s,e)=>s+e.amount,0);
+
+  const historyKeys = Object.keys(state.data).sort().reverse().slice(0, 6);
+
+  let html = `
+    <div class="top-bar">
+      <div class="month-nav">
+        <button class="icon-btn" onclick="prevMonth()">◀</button>
+        <span class="month-label">${MONTHS[m]} ${y}</span>
+        <button class="icon-btn" onclick="nextMonth()">▶</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="metric">
+        <div class="metric-label">Receitas</div>
+        <div class="metric-value green">${fmt(inTotal)}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Despesas</div>
+        <div class="metric-value red">${fmt(outTotal)}</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Saldo</div>
+        <div class="metric-value ${balance >= 0 ? 'green' : 'red'}">${balance >= 0 ? '+' : '-'}${fmt(balance)}</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab ${state.tab==='overview'?'active':''}" onclick="setTab('overview')">Visão geral</button>
+      <button class="tab ${state.tab==='income'?'active':''}" onclick="setTab('income')">Receita</button>
+      <button class="tab ${state.tab==='expenses'?'active':''}" onclick="setTab('expenses')">Despesas</button>
+      <button class="tab ${state.tab==='history'?'active':''}" onclick="setTab('history')">Histórico</button>
+    </div>
+  `;
+
+  if (state.tab === 'overview') {
+    const pct = inTotal > 0 ? Math.min(100, (outTotal / inTotal) * 100) : 0;
+    const recPct = inTotal > 0 ? Math.min(100, (recurringOut / inTotal) * 100) : 0;
+    html += `
+      <div class="section-header"><span class="section-title">Taxa de gastos</span></div>
+      <div class="bar-wrap" style="margin-bottom:1.5rem">
+        <div class="bar-label">${pct.toFixed(0)}% da renda gasta</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${pct>100?'#ff8a8a':pct>80?'var(--color-gold)':'var(--color-soft)'}"></div></div>
+      </div>
+      <div class="section-header"><span class="section-title">Compromissos fixos</span></div>
+      <div class="bar-wrap" style="margin-bottom:1.5rem">
+        <div class="bar-label">${fmt(recurringOut)} recorrente (${recPct.toFixed(0)}% da renda)</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${recPct}%;background:var(--color-pop)"></div></div>
+      </div>
+      <div class="section-header"><span class="section-title">Despesas recorrentes</span></div>
+      <div class="entry-list">
+        ${d.expenses.filter(e=>e.recurring).length === 0
+          ? '<p class="empty">Nenhuma despesa recorrente adicionada.</p>'
+          : d.expenses.filter(e=>e.recurring).map(e=>`
+          <div class="entry">
+            <div class="entry-left">
+              <span class="entry-name">${e.desc}</span>
+              <span class="entry-meta">${e.cat}</span>
+            </div>
+            <span class="entry-amount red">-${fmt(e.amount)}</span>
+          </div>`).join('')}
+      </div>
+    `;
+  }
+
+  if (state.tab === 'income') {
+    html += `
+      <div class="section-header">
+        <span class="section-title">Entradas de receita</span>
+        <button class="add-btn" onclick="toggleIncomeForm()">+ Adicionar</button>
+      </div>
+    `;
+    if (state.showIncomeForm) {
+      html += `
+        <div class="form-overlay">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Fonte / descrição</label><input id="i-desc" value="${state.incomeForm.desc}" oninput="state.incomeForm.desc=this.value" placeholder="ex: Pai, Freelancer"></div>
+            <div class="form-group"><label class="form-label">Valor (R$)</label><input id="i-amt" type="number" value="${state.incomeForm.amount}" oninput="state.incomeForm.amount=this.value" placeholder="0.00"></div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group"><label class="form-label">Data (opcional)</label><input id="i-date" type="date" value="${state.incomeForm.date}" oninput="state.incomeForm.date=this.value"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="addIncome()">Adicionar receita</button>
+            <button class="btn-secondary" onclick="toggleIncomeForm()">Cancelar</button>
+          </div>
+        </div>
+      `;
+    }
+    html += `<div class="entry-list">`;
+    if (d.income.length === 0) html += '<p class="empty">Nenhuma receita neste mês.</p>';
+    else d.income.forEach(e => {
+      html += `<div class="entry">
+        <div class="entry-left">
+          <span class="entry-name">${e.desc}</span>
+          ${e.date ? `<span class="entry-meta">${e.date}</span>` : ''}
+        </div>
+        <div class="entry-right">
+          <span class="entry-amount green">+${fmt(e.amount)}</span>
+          <button class="del-btn" onclick="delIncome(${e.id})">×</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  if (state.tab === 'expenses') {
+    html += `
+      <div class="section-header">
+        <span class="section-title">Entradas de despesa</span>
+        <button class="add-btn" onclick="toggleExpenseForm()">+ Adicionar</button>
+      </div>
+    `;
+    if (state.showExpenseForm) {
+      html += `
+        <div class="form-overlay">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Descrição</label><input value="${state.expenseForm.desc}" oninput="state.expenseForm.desc=this.value" placeholder="ex: Conta de internet"></div>
+            <div class="form-group"><label class="form-label">Valor (R$)</label><input type="number" value="${state.expenseForm.amount}" oninput="state.expenseForm.amount=this.value" placeholder="0.00"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Categoria</label>
+              <select oninput="state.expenseForm.cat=this.value">
+                ${CATS.map(c=>`<option value="${c}" ${state.expenseForm.cat===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Data (opcional)</label><input type="date" value="${state.expenseForm.date}" oninput="state.expenseForm.date=this.value"></div>
+          </div>
+          <div class="form-row single">
+            <div class="form-group" style="flex-direction:row;align-items:center;gap:8px">
+              <input type="checkbox" id="rec" ${state.expenseForm.recurring?'checked':''} onchange="state.expenseForm.recurring=this.checked" style="width:auto">
+              <label class="form-label" for="rec" style="margin:0">Despesa recorrente mensal</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="addExpense()">Adicionar despesa</button>
+            <button class="btn-secondary" onclick="toggleExpenseForm()">Cancelar</button>
+          </div>
+        </div>
+      `;
+    }
+    html += `<div class="entry-list">`;
+    if (d.expenses.length === 0) html += '<p class="empty">Nenhuma despesa registrada neste mês.</p>';
+    else d.expenses.forEach(e => {
+      html += `<div class="entry">
+        <div class="entry-left">
+          <span class="entry-name">${e.desc} ${e.recurring ? '<span class="recurring-badge">recorrente</span>' : ''}</span>
+          <span class="entry-meta">${e.cat}${e.date ? ' · ' + e.date : ''}</span>
+        </div>
+        <div class="entry-right">
+          <span class="entry-amount red">-${fmt(e.amount)}</span>
+          <button class="del-btn" onclick="delExpense(${e.id})">×</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  if (state.tab === 'history') {
+    html += `<div class="section-header"><span class="section-title">Meses anteriores</span></div>`;
+    if (historyKeys.length === 0) {
+      html += '<p class="empty">Ainda sem histórico. Comece a registrar para ver comparações mensais.</p>';
+    } else {
+      const maxIn = Math.max(...historyKeys.map(k => { const [ky,km]=k.split('-'); return totalIn(parseInt(ky),parseInt(km)-1); }), 1);
+      historyKeys.forEach(k => {
+        const [ky, km] = k.split('-');
+        const hy = parseInt(ky), hm = parseInt(km)-1;
+        const hIn = totalIn(hy, hm);
+        const hOut = totalOut(hy, hm);
+        const hBal = hIn - hOut;
+        const pct = Math.min(100, (hIn / maxIn) * 100);
+        const oPct = hIn > 0 ? Math.min(100, (hOut / hIn) * 100) : 0;
+        html += `<div class="history-row">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <span class="history-month">${MONTHS[hm]} ${hy}</span>
+              <span style="font-family:var(--font-mono);font-size:13px;font-weight:500" class="${hBal>=0?'green':'red'}">${hBal>=0?'+':'-'}${fmt(hBal)}</span>
+            </div>
+            <div class="bar-bg" style="margin-bottom:3px"><div class="bar-fill" style="width:${pct}%;background:var(--color-soft)"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${oPct}%;background:${oPct>100?'#ff8a8a':oPct>80?'var(--color-gold)':'var(--color-pop)'}"></div></div>
+            <div style="display:flex;gap:12px;margin-top:4px">
+              <span style="font-size:11px;color:var(--color-text-secondary)">Receitas: ${fmt(hIn)}</span>
+              <span style="font-size:11px;color:var(--color-text-secondary)">Despesas: ${fmt(hOut)}</span>
+            </div>
+          </div>
+        </div>`;
+      });
+    }
+  }
+
+  document.getElementById('root').innerHTML = html;
+}
+
+function setTab(t) { state.tab = t; render(); }
+function toggleIncomeForm() { state.showIncomeForm = !state.showIncomeForm; render(); }
+function toggleExpenseForm() { state.showExpenseForm = !state.showExpenseForm; render(); }
+
+load();
+</script>
